@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Truth & Dare — Spinner</title>
+  <title>Truth & Dare — AI Spinner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
@@ -14,6 +14,7 @@
 <div id="app">
   <header class="header">
     <h1 class="title">TRUTH<br>& DARE</h1>
+    <div class="badge">⚡ AI POWERED</div>
   </header>
 
   <!-- SETUP -->
@@ -69,6 +70,14 @@
             <option value="hard">🔥 Hard</option>
             <option value="extreme">💀 Extreme</option>
           </select>
+          <select id="categorySelect" class="select">
+            <option value="any">🎲 Any</option>
+            <option value="funny">😂 Funny</option>
+            <option value="spicy">🌶️ Spicy</option>
+            <option value="dark">🌑 Dark</option>
+            <option value="wholesome">💖 Wholesome</option>
+            <option value="crazy">🤪 Crazy</option>
+          </select>
         </div>
       </div>
       <div id="selectedPlayerDisplay" class="selected-player">—</div>
@@ -81,7 +90,7 @@
       </div>
       <div id="loadingIndicator" class="loading hidden">
         <span class="loader"></span>
-        <span>Loading...</span>
+        <span>AI is thinking...</span>
       </div>
     </div>
 
