@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truth & Dare — AI Spinner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <header class="header">
+    <h1 class="title">TRUTH<br>& DARE</h1>
+    <div class="badge">⚡ AI POWERED</div>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup" class="section">
+    <div class="card">
+      <h2 class="card-title">ADD PLAYERS</h2>
+      <div class="input-row">
+        <input type="text" id="playerInput" class="input" placeholder="Enter name..." maxlength="20">
+        <button id="addBtn" class="btn btn-sm">+ ADD</button>
+      </div>
+      <ul id="playerList" class="player-list"></ul>
+      <p id="playerCount" class="player-count">0 players</p>
+      <button id="startBtn" class="btn btn-primary" disabled>🚀 START GAME</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="section hidden">
+    <div class="card arena-card">
+      <h2 class="card-title">BOTTLE ARENA</h2>
+      <div id="arena" class="arena">
+        <div id="playersContainer" class="players-container"></div>
+        <div id="bottle" class="bottle">
+          <svg viewBox="0 0 80 180" width="70" height="158">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff0044"/>
+                <stop offset="100%" stop-color="#ff6600"/>
+              </linearGradient>
+            </defs>
+            <polygon points="40,0 28,24 52,24" fill="#ff0044" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="30" y="22" width="20" height="50" rx="5" fill="#ff0044" stroke="#000" stroke-width="4"/>
+            <rect x="26" y="65" width="28" height="10" rx="3" fill="#ff6600" stroke="#000" stroke-width="4"/>
+            <path d="M 14,72 L 8,110 Q 6,140 40,140 Q 74,140 72,110 L 66,72 Z" fill="url(#bodyGrad)" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="24" y="94" width="32" height="24" rx="3" fill="#fff" stroke="#000" stroke-width="3"/>
+            <text x="40" y="110" font-family="Arial" font-size="9" font-weight="900" text-anchor="middle" fill="#000">TD</text>
+            <ellipse cx="26" cy="115" rx="5" ry="12" fill="rgba(255,255,255,0.25)"/>
+          </svg>
+        </div>
+        <div class="pointer-beam" id="pointerBeam"></div>
+        <div class="arena-center-ring"></div>
+      </div>
+      <button id="spinBtn" class="btn btn-spin">🌀 SPIN!</button>
+    </div>
+
+    <div class="card result-card">
+      <div class="result-header">
+        <h2 class="card-title">RESULT</h2>
+        <div class="settings-row">
+          <select id="difficultySelect" class="select">
+            <option value="easy">😊 Easy</option>
+            <option value="medium" selected>😏 Medium</option>
+            <option value="hard">🔥 Hard</option>
+            <option value="extreme">💀 Extreme</option>
+          </select>
+          <select id="categorySelect" class="select">
+            <option value="any">🎲 Any</option>
+            <option value="funny">😂 Funny</option>
+            <option value="spicy">🌶️ Spicy</option>
+            <option value="dark">🌑 Dark</option>
+            <option value="wholesome">💖 Wholesome</option>
+            <option value="crazy">🤪 Crazy</option>
+          </select>
+        </div>
+      </div>
+      <div id="selectedPlayerDisplay" class="selected-player">—</div>
+      <div class="action-row">
+        <button id="truthBtn" class="btn btn-truth">🤫 TRUTH</button>
+        <button id="dareBtn" class="btn btn-dare">💪 DARE</button>
+      </div>
+      <div id="contentDisplay" class="content-display">
+        <span class="placeholder">Spin the bottle & pick a player first!</span>
+      </div>
+      <div id="loadingIndicator" class="loading hidden">
+        <span class="loader"></span>
+        <span>AI is thinking...</span>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <button id="resetBtn" class="btn btn-outline">🔄 New Game</button>
+      <button id="backBtn" class="btn btn-outline">← Setup</button>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
