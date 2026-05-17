@@ -112,17 +112,6 @@ body::after {
   transform: rotate(45deg);
 }
 
-.badge {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 6px 20px;
-  background: var(--black);
-  color: var(--white);
-  font-family: var(--font-head);
-  font-size: 0.7rem;
-  letter-spacing: 3px;
-}
-
 /* ===== SECTIONS ===== */
 .section { display: flex; flex-direction: column; gap: 20px; }
 .section.hidden { display: none; }

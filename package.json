@@ -2,7 +2,7 @@
   "name": "truth-and-dare",
   "version": "1.0.0",
   "private": true,
-  "description": "AI-powered Truth & Dare party game",
+  "description": "Truth & Dare party game with 800 questions",
   "scripts": {
     "start": "node server.js"
   }
